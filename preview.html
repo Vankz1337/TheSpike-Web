@@ -1,0 +1,25 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Voli • Vankz · 3v3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171319;color:#fff;font:15px system-ui;height:100dvh;display:grid;place-items:center;overflow:hidden}
+main{width:min(100vw,220.83333dvh);aspect-ratio:848/384;position:relative}canvas{width:100%;height:100%;display:block;touch-action:none}
+#menu{position:absolute;top:2%;right:3%;width:9%;height:15%;cursor:pointer;border:0;background:transparent}
+dialog{background:#201e23f5;color:white;border:1px solid #ffffff33;border-radius:18px;width:min(95vw,540px);max-height:96dvh;padding:20px}dialog::backdrop{background:#12091570}
+h2{font-size:18px;margin:0 0 15px}button,select{background:#3c3940;color:white;border:none;padding:10px;border-radius:8px;font:inherit;cursor:pointer}select{width:60%}label{display:flex;align-items:center;justify-content:space-between;margin:10px 0}small{display:block;color:#cdc6ca;margin:13px 0}#ok{background:#ffda39;color:#171319;font-weight:bold;width:100%}
+aside{position:fixed;bottom:12px;opacity:0;pointer-events:none;background:#15131be0;border-radius:20px;padding:7px 16px;font-size:13px;transition:.3s}aside.show{opacity:1}
+#transport{position:absolute;bottom:3%;left:10%;width:80%;display:flex;gap:12px;align-items:center}#transport[hidden]{display:none}#seek{flex:1;min-width:0;accent-color:#ffd044}#transport button{font-size:13px;padding:6px 12px}#stamp{font:600 12px monospace;color:white;white-space:nowrap;text-shadow:0 1px 3px #111}#transport #prevFrame,#transport #nextFrame{font-size:22px;line-height:16px;min-width:34px}#hold,#slow{min-width:65px}@media(max-width:650px){#transport{left:2%;width:96%;gap:4px}#transport button{padding:5px}#hold,#slow{min-width:46px}#stamp{font-size:10px}}#focusPose[aria-pressed=true]{background:#ffd044;color:#241e1b}@media(max-width:480px){#transport{flex-wrap:wrap}#stamp{position:absolute;bottom:110%;right:0}} </style>
+<main><canvas width="1696" height="768"></canvas><button id="menu" aria-label="Pengaturan pratinjau"></button><div id="transport" hidden><button id="hold">Jeda</button><button id="prevFrame" aria-label="Mundur satu frame" title="Mundur 1 frame (←)">‹</button><input id="seek" type="range" min="0" max="1000" aria-label="Posisi animasi"><button id="nextFrame" aria-label="Maju satu frame" title="Maju 1 frame (→)">›</button><output id="stamp"></output><button id="focusPose" aria-pressed="false" title="Ikuti karakter saat melompat">Dekat</button><button id="slow">1×</button></div></main>
+<dialog><h2>Arena 3v3 · Vankz</h2>
+<label>Kamera<select id="cam"><option>Seluruh lapangan</option><option>Servis pemain</option><option>Servis lawan</option><option>Dekat net</option><option>Serangan</option></select></label>
+<label>Gerakan<select id="pose"><option value="">Otomatis</option><option value="tall">Berdiri</option><option value="ready">Siaga</option><option value="run">Lari di tempat</option><option value="receive">Receive</option><option value="block">Blocking</option><option value="spike">Jump spike</option><option value="serve">Servis</option><option value="slide">Slide</option></select></label>
+<label>Detail karakter<input id="detail" type="checkbox"></label><label>Model pratinjau<select id="model"><option value="0">Vankz</option><option value="3">Young Sup</option><option value="1">Ahyeon</option><option value="2">Yamadera</option><option value="4">Jeongbin</option><option value="5">Kim Jisan</option></select></label><label>Tampilkan pemain<input type="checkbox" id="cast" checked></label>
+<label>Tombol<select id="action"><option>Receive</option><option>Blocking</option><option>Servis</option><option>Spike</option></select></label>
+<label>Stamina<select id="bar"><option>Penuh</option><option>Sesudah receive</option><option>Kanan merah</option><option>HUD memudar</option><option>Putar · Receive kiri</option><option>Putar · Serangan kanan</option></select></label>
+<label>Tampilkan HUD<input type="checkbox" id="hud" checked></label>
+<small>Geser arena untuk melihat kedua sisi. Tombol 1–5 mengganti kamera, H mengatur HUD, Esc membuka panel ini. Klik tombol aksi untuk melihat gerakan. Spasi menjeda pose. <a href="index.html" style="color:#ffd044">Buka pertandingan</a></small>
+<button id="ok">Kembali ke lapangan</button></dialog><aside>Tekan Ⅱ untuk membuka Detail karakter</aside>
+<script src="arena.js"></script><script src="rig.js"></script><script src="players.js"></script><script src="start.js"></script></html>
+
+
+
+
+
